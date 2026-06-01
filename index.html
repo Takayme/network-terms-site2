@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Справочник | ХКОТСО 2026</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 20px; color: #333; margin: 0; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        input { width: 100%; padding: 15px; margin: 20px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box; transition: border 0.3s; }
+        input:focus { border-color: #3498db; outline: none; }
+        .card { padding: 12px; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+        .card:last-child { border-bottom: none; }
+        .tag { font-size: 10px; padding: 4px 8px; border-radius: 4px; color: white; margin-right: 12px; min-width: 50px; text-align: center; font-weight: bold; }
+        .term { background: #3498db; }
+        .jargon { background: #e67e22; }
+        footer { margin-top: 40px; text-align: center; font-size: 14px; color: #7f8c8d; border-top: 1px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>IT Справочник</h1>
+    <input type="text" id="search" placeholder="🔍 Поиск термина или жаргона...">
+    <div id="results"></div>
+    <footer>сайт создан для КГБ ПОУ ХКОТСО 2026</footer>
+</div>
+
+<script>
+    const data = [
+        // 40 Терминов
+        {t: "API", d: "Интерфейс программирования приложений", c: "term"},
+        {t: "Алгоритм", d: "Последовательность действий для решения задачи", c: "term"},
+        {t: "Архитектура", d: "Проектирование структуры системы", c: "term"},
+        {t: "Бэкенд", d: "Серверная часть ПО", c: "term"},
+        {t: "Фронтенд", d: "Клиентская часть, интерфейс", c: "term"},
+        {t: "База данных", d: "Хранилище структурированной информации", c: "term"},
+        {t: "Виртуализация", d: "Создание виртуальных версий ресурсов", c: "term"},
+        {t: "Деплой", d: "Процесс развертывания приложения", c: "term"},
+        {t: "Итерация", d: "Один цикл разработки", c: "term"},
+        {t: "Компилятор", d: "Переводчик кода в машинный", c: "term"},
+        {t: "Контейнер", d: "Изолированная среда выполнения", c: "term"},
+        {t: "Криптография", d: "Методы защиты информации", c: "term"},
+        {t: "Масштабируемость", d: "Способность системы расти под нагрузкой", c: "term"},
+        {t: "Микросервисы", d: "Модульный стиль архитектуры", c: "term"},
+        {t: "Облако", d: "Удаленные серверы для вычислений", c: "term"},
+        {t: "Отказоустойчивость", d: "Работа системы при сбоях", c: "term"},
+        {t: "Протокол", d: "Набор правил передачи данных", c: "term"},
+        {t: "Рефакторинг", d: "Улучшение кода без смены функций", c: "term"},
+        {t: "Синтаксис", d: "Правила написания кода", c: "term"},
+        {t: "Сервер", d: "Компьютер, предоставляющий услуги", c: "term"},
+        {t: "Токен", d: "Ключ доступа", c: "term"},
+        {t: "Фреймворк", d: "Каркас для разработки", c: "term"},
+        {t: "Хеширование", d: "Преобразование данных в строку", c: "term"},
+        {t: "Хостинг", d: "Размещение данных на сервере", c: "term"},
+        {t: "Шлюз", d: "Узел для связи сетей", c: "term"},
+        {t: "Энтропия", d: "Мера неопределенности", c: "term"},
+        {t: "Юнит-тест", d: "Тест для проверки модуля", c: "term"},
+        {t: "Апгрейд", d: "Обновление железа", c: "term"},
+        {t: "Интерфейс", d: "Способ взаимодействия", c: "term"},
+        {t: "Кэширование", d: "Временное хранение данных", c: "term"},
+        {t: "Лицензия", d: "Право на использование ПО", c: "term"},
+        {t: "Патч", d: "Исправление для ПО", c: "term"},
+        {t: "Репозиторий", d: "Хранилище кода", c: "term"},
+        {t: "Сессия", d: "Период работы пользователя", c: "term"},
+        {t: "Трафик", d: "Объем данных в сети", c: "term"},
+        {t: "Узел", d: "Элемент сети", c: "term"},
+        {t: "Файл", d: "Область данных", c: "term"},
+        {t: "Цикл", d: "Повторяющийся фрагмент кода", c: "term"},
+        {t: "Шифрование", d: "Защита данных", c: "term"},
+        {t: "Ядро", d: "Основа операционной системы", c: "term"},
+        // 40 Жаргонизмов
+        {t: "Баг", d: "Ошибка в коде", c: "jargon"},
+        {t: "Костыль", d: "Плохое временное решение", c: "jargon"},
+        {t: "Фича", d: "Функция приложения", c: "jargon"},
+        {t: "Дедлайн", d: "Крайний срок", c: "jargon"},
+        {t: "Прод", d: "Рабочий сервер", c: "jargon"},
+        {t: "Джун", d: "Начинающий программист", c: "jargon"},
+        {t: "Сеньор", d: "Опытный разработчик", c: "jargon"},
+        {t: "Мидл", d: "Разработчик среднего уровня", c: "jargon"},
+        {t: "Коммит", d: "Запись изменений", c: "jargon"},
+        {t: "Зарелизить", d: "Выпустить продукт", c: "jargon"},
+        {t: "Айтишник", d: "Работник сферы IT", c: "jargon"},
+        {t: "Таск", d: "Задача", c: "jargon"},
+        {t: "Бэклог", d: "Список задач", c: "jargon"},
+        {t: "Говнокод", d: "Плохо написанный код", c: "jargon"},
+        {t: "Задеплоить", d: "Выложить на сервер", c: "jargon"},
+        {t: "Пофиксить", d: "Исправить ошибку", c: "jargon"},
+        {t: "Замерджить", d: "Объединить код", c: "jargon"},
+        {t: "Саппорт", d: "Техподдержка", c: "jargon"},
+        {t: "Хотфикс", d: "Срочное исправление", c: "jargon"},
+        {t: "Стейджинг", d: "Тестовый сервер", c: "jargon"},
+        {t: "Легаси", d: "Старый код", c: "jargon"},
+        {t: "Пул-реквест", d: "Предложение слияния", c: "jargon"},
+        {t: "Кранч", d: "Переработки", c: "jargon"},
+        {t: "Бранч", d: "Ветка кода", c: "jargon"},
+        {t: "Стэк", d: "Технологии проекта", c: "jargon"},
+        {t: "Аптайм", d: "Время работы без сбоев", c: "jargon"},
+        {t: "Кодить", d: "Программировать", c: "jargon"},
+        {t: "Хакать", d: "Нестандартно решать", c: "jargon"},
+        {t: "Бэкап", d: "Резервная копия", c: "jargon"},
+        {t: "Валидация", d: "Проверка данных", c: "jargon"},
+        {t: "Фейл", d: "Провал", c: "jargon"},
+        {t: "Дебаг", d: "Поиск ошибок", c: "jargon"},
+        {t: "Скрипт", d: "Сценарий команд", c: "jargon"},
+        {t: "Интерн", d: "Стажер", c: "jargon"},
+        {t: "Фуллстэк", d: "Разработчик «всего»", c: "jargon"},
+        {t: "Кейс", d: "Пример задачи", c: "jargon"},
+        {t: "Юзабилити", d: "Удобство интерфейса", c: "jargon"},
+        {t: "Дропнуть", d: "Удалить", c: "jargon"},
+        {t: "Блокер", d: "Проблема-заглушка", c: "jargon"},
+        {t: "Админ", d: "Системный администратор", c: "jargon"}
+    ];
+
+    const searchInput = document.getElementById('search');
+    const resultsDiv = document.getElementById('results');
+
+    function render(filter = "") {
+        resultsDiv.innerHTML = "";
+        data.filter(i => i.t.toLowerCase().includes(filter.toLowerCase())).forEach(item => {
+            resultsDiv.innerHTML += `
+                <div class="card">
+                    <span class="tag ${item.c}">${item.c === 'term' ? 'ТЕРМ' : 'ЖАРГ'}</span>
+                    <span><strong>${item.t}</strong> — ${item.d}</span>
+                </div>
+            `;
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => render(e.target.value));
+    render();
+</script>
+</body>
+</html>
